@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粘嘉泓 | 二林工商 ELECTRONICS PORTFOLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-green: #39ff14;
+            --dark-bg: #0a0a0c;
+            --panel-bg: rgba(16, 16, 20, 0.9);
+            --grid-color: rgba(0, 243, 255, 0.05);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark-bg);
+            /* 網格背景：模擬電子設計軟體 (EDA) 的畫布 */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #e0e0e0;
+            font-family: 'Share Tech Mono', 'Microsoft JhengHei', monospace;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* --- 數位雜訊效果 (Glitch Animation) --- */
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: -2px 0 var(--neon-cyan), 2px 0 var(--neon-pink); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* --- 導覽列 --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-cyan);
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            z-index: 1000;
+        }
+        nav a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            margin: 0 20px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
+
+        /* --- 主視覺 --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* 照片外框優化 */
+        .img-frame {
+            position: relative;
+            padding: 15px;
+            border: 2px solid var(--neon-cyan);
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(30%) contrast(120%);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            margin: 30px 0 10px 0;
+            color: white;
+            animation: glitch 3s infinite;
+        }
+
+        .sub-header {
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.1);
+            padding: 5px 20px;
+            border: 1px solid var(--neon-green);
+            text-transform: uppercase;
+        }
+
+        /* --- 內容區排版 --- */
+        .container { max-width: 1100px; margin: auto; padding: 100px 20px; }
+
+        section {
+            background: var(--panel-bg);
+            border: 1px solid #333;
+            padding: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* 區塊標題優化 */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-pink);
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .line {
+            flex-grow: 1;
+            height: 1px;
+            background: var(--neon-pink);
+            margin-left: 20px;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- 技能進度條 --- */
+        .skill-container { margin-bottom: 25px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .bar-bg {
+            height: 6px;
+            background: #222;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            box-shadow: 0 0 15px var(--neon-cyan);
+            width: 0; transition: 2s ease-in-out;
+        }
+
+        /* --- 專案展示卡片 --- */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .p-card {
+            background: #1a1a1e;
+            padding: 25px;
+            border-top: 4px solid var(--neon-cyan);
+            transition: 0.3s;
+        }
+        .p-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--neon-pink);
+            background: #222228;
+        }
+        .p-card h3 { color: var(--neon-cyan); margin-top: 0; }
+        .p-card p { font-size: 0.9rem; color: #bbb; }
+
+        /* --- 證照與獎項 --- */
+        .award-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            transition: 0.3s;
+        }
+        .award-item:hover { background: rgba(0, 243, 255, 0.05); }
+        .status-dot {
+            width: 10px; height: 10px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 100px 20px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* 手機適應 */
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body onload="startAnimation()">
+
+<nav>
+    <a href="#about">[ ABOUT ]</a>
+    <a href="#skills">[ SKILLS ]</a>
+    <a href="#projects">[ PROJECTS ]</a>
+    <a href="#awards">[ AWARDS ]</a>
+</nav>
+
+<header>
+    <div class="img-frame">
+        <img src="1.jpg" alt="粘嘉泓" class="profile-img">
+    </div>
+    <h1>粘嘉泓</h1>
+    <div class="sub-header">二林工商 | 電子科</div>
+    <p style="margin-top: 20px; color: #888;">// SYSTEM STATUS: <span style="color: var(--neon-green);">AUTHORIZED</span></p>
+</header>
+
+<div class="container">
+
+    <section id="about">
+        <div class="section-header">
+            <h2>個人簡介</h2>
+            <div class="line"></div>
+        </div>
+        <p style="font-size: 1.1rem; color: #ccc;">
+            > 我是粘嘉泓，目前就讀於二林工商電子科。<br>
+            > 致力於嵌入式系統開發、數位電路設計與物聯網應用。<br>
+            > 擅長將複雜的邏輯問題拆解，並以硬體實作的方式達成自動化解決方案。<br>
+            > 目標：成為一名能連結軟體與硬體界面的電子工程師。
+        </p>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>核心能力</h2>
+            <div class="line"></div>
+        </div>
+        
+        <div class="skill-container">
+            <div class="skill-info"><span>微處理器應用 (Arduino/8051)</span><span>85%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-container">
+            <div class="skill-info"><span>電路板 Layout 與 焊接</span><span>92%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+        </div>
+        <div class="skill-container">
+            <div class="skill-info"><span>C / C++ 韌體程式</span><span>78%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 78%;"></div></div>
+        </div>
+        <div class="skill-container">
+            <div class="skill-info"><span>儀器分析 (示波器/訊號產生器)</span><span>88%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>專案實作成果</h2>
+            <div class="line"></div>
+        </div>
+        <div class="project-grid">
+            <div class="p-card">
+                <h3>// 智慧溫控系統</h3>
+                <p>結合 DHT11 傳感器與 LCD 顯示器，自動調節風扇轉速，優化電子設備散熱效率。</p>
+            </div>
+            <div class="p-card">
+                <h3>// 紅外線追蹤機器人</h3>
+                <p>利用比較器電路處理紅外線訊號，實現精準的軌跡追蹤功能。</p>
+            </div>
+            <div class="p-card">
+                <h3>// 數位邏輯密碼鎖</h3>
+                <p>純硬體邏輯門 (Gate IC) 組成，無需微控制器即可實現安全存取控制。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <div class="section-header">
+            <h2>榮譽 / 證照</h2>
+            <div class="line"></div>
+        </div>
+        <div class="award-item"><div class="status-dot"></div> 工業電子丙級技術士證照</div>
+        <div class="award-item"><div class="status-dot"></div> 數位電子乙級技術士證照 (考取中)</div>
+        <div class="award-item"><div class="status-dot"></div> 二林工商專題製作競賽 - 佳作</div>
+        <div class="award-item"><div class="status-dot"></div> 校內電子元件識別競賽 - 第二名</div>
+    </section>
+
+</div>
+
+<footer>
+    <p>DESIGNED BY JIA-HONG NIAN / 二林工商電子科</p>
+    <p>BUILD_VERSION: 3.0.1229 | LOCATION: ER-LIN, TAIWAN</p>
+</footer>
+
+<script>
+    // 簡單的動態效果
+    function startAnimation() {
+        console.log("System Initialized...");
+    }
+</script>
+
+</body>
+</html>
